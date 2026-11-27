@@ -27,9 +27,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-        env:
-          # Preview at https://subham371.github.io/modivision-web/ . Delete these two lines (and restore public/CNAME) when www.modivision.in is connected.
-          BASE_PATH: /modivision-web
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
