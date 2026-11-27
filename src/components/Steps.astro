@@ -1,0 +1,11 @@
+---
+interface Props { title: string; steps: { title: string; text: string }[]; band?: boolean }
+const { title, steps, band = true } = Astro.props;
+---
+<section class:list={["sec", band && "band"]} aria-labelledby="how-h"><div class="wrap">
+  <h2 class="head-solo" id="how-h">{title}</h2>
+  <ol class="steps" style={`--n:${steps.length}`}>
+    {steps.map(s => <li><b>{s.title}</b><span>{s.text}</span></li>)}
+  </ol>
+  <slot />
+</div></section>

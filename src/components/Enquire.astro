@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import Slip from './Slip.astro';
+import site from '../data/site.json';
+interface Props { title: string; lede?: string; sector?: string; h1?: boolean; addresses?: boolean }
+const { title, lede = 'Add what you need, set rough quantities and send the list. We reply with prices, a sample plan and a delivery date.', sector, h1 = false, addresses = true } = Astro.props;
+const H = h1 ? 'h1' : 'h2';
+const S = h1 ? 'h2' : 'h3';
+---
+<section class="enquire dark check sec" id="enquire" aria-labelledby="enq-h">
+  <div class="wrap">
+    <div>
+      <H id="enq-h">{title}</H>
+      <p class="lead" style="margin-top:20px">{lede}</p>
+      <div class="contacts">
+        <a href={`tel:${site.office.tel}`}><span class="ib"><Icon name="phone" class="ico" /></span><span>{site.office.display}<small>{site.office.label}</small></span></a>
+        {site.people.map(p => <a href={`tel:${p.tel}`}><span class="ib"><Icon name="phone" class="ico" /></span><span>{p.display}<small>{p.name}</small></span></a>)}
+        <a href={`mailto:${site.email}`}><span class="ib"><Icon name="mail" class="ico" /></span><span>{site.email}<small>Email</small></span></a>
+      </div>
+      {addresses && <div class="addr">
+        <div><S class="sub">Registered office</S><address>{site.registeredOffice.lines.join(', ')}</address></div>
+        <div><S class="sub">Factory</S><address>{site.works.lines.join(', ')}</address></div>
+      </div>}
+    </div>
+    <Slip uid="inline" sector={sector} titleTag={h1 ? 'h2' : 'h3'} />
+  </div>
+</section>

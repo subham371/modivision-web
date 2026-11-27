@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+interface Props { current?: string }
+const { current } = Astro.props;
+const sectors = (await getCollection('sectors')).sort((a, b) => a.data.order - b.data.order);
+const inProducts = current === 'products' || sectors.some(s => s.id === current);
+const pages = [
+  { href: '/about/', label: 'About', key: 'about' },
+  { href: '/contact/', label: 'Contact', key: 'contact' },
+];
+---
+<header class="hdr check">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="ModiVision home" translate="no"><img src="/brand/modivision-logo-compact-reversed.svg" alt="" width="185" height="40"></a>
+    <nav aria-label="Main"><ul>
+      <li class="has-drop">
+        <button class:list={['drop-btn', inProducts && 'is-current']} type="button" aria-expanded="false" aria-controls="sectors-menu">Products<Icon name="chevron" class="ico" /></button>
+        <div class="drop" id="sectors-menu" hidden>
+          <ul>
+            {sectors.map(s => (
+              <li data-house={s.data.house}><a href={`/${s.id}/`} aria-current={current === s.id ? 'page' : undefined}><i class="mark" aria-hidden="true"></i><span><b>{s.data.name}</b><small>{s.data.tagline}</small></span></a></li>
+            ))}
+          </ul>
+          <a class="drop-all" href="/products/" aria-current={current === 'products' ? 'page' : undefined}>See photos of all products</a>
+        </div>
+      </li>
+      {pages.map(l => <li><a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>)}
+    </ul></nav>
+    <button class="list-btn" type="button" data-open-list aria-haspopup="dialog" aria-controls="list-drawer"><span class="lbl">My list</span><span class="count" data-list-count data-n="0" aria-label="0 items">0</span></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mmenu"><span class="lbl">Menu</span><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+  </div>
+</header>
+<nav class="mmenu" id="mmenu" aria-label="Menu" hidden>
+  <p class="mmenu-label">Products</p>
+  <ul>
+    {sectors.map((s, i) => <li style={`--i:${i}`}><a href={`/${s.id}/`} aria-current={current === s.id ? 'page' : undefined} data-house={s.data.house}><i aria-hidden="true"></i>{s.data.name}</a></li>)}
+    <li style={`--i:${sectors.length}`}><a class="mmenu-all" href="/products/" aria-current={current === 'products' ? 'page' : undefined}>See photos of all products</a></li>
+  </ul>
+  <ul class="mmenu-pages">
+    {pages.map((l, i) => <li style={`--i:${i + sectors.length + 1}`}><a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a></li>)}
+  </ul>
+  <div class="foot-ctas">
+    <button class="btn btn-gold" type="button" data-open-list>Open my list</button>
+    <a class="btn btn-line" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" class="ico wa-ico" />Chat on WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a>
+    <a class="tel" href={`tel:${site.office.tel}`}>Call {site.office.display}</a>
+  </div>
+</nav>

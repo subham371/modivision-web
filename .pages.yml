@@ -1,0 +1,168 @@
+# Admin panel (Pages CMS: https://pagescms.org). Sign in with GitHub, open this repository, and edit content in forms.
+# Saving commits to the repository; the host (Netlify / Cloudflare Pages) rebuilds the site in about a minute.
+# Keep icon and sector options in sync with src/content.config.ts.
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: site
+    label: Contact details & homepage text
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: homeTitle, label: Homepage headline, type: string }
+      - { name: homeLede, label: Homepage intro, type: text }
+      - { name: seoTitle, label: Homepage title for Google, type: string }
+      - { name: seoDescription, label: Homepage description for Google, type: text }
+      - { name: years, label: Years in the trade (e.g. 35+), type: string }
+      - { name: customers, label: Customers (e.g. 1,000+), type: string }
+      - { name: whatsapp, label: WhatsApp number (digits only with 91), type: string }
+      - name: office
+        label: Office phone
+        type: object
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: display, label: Shown as, type: string }
+          - { name: tel, label: Dial as (+91...), type: string }
+      - name: people
+        label: People to call
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: display, label: Shown as, type: string }
+          - { name: tel, label: Dial as (+91...), type: string }
+      - { name: email, label: Email, type: string }
+      - name: registeredOffice
+        label: Registered office
+        type: object
+        fields:
+          - { name: lines, label: Address lines, type: string, list: true }
+          - { name: street, label: Street (for Google), type: string }
+          - { name: city, label: City, type: string }
+          - { name: region, label: State, type: string }
+          - { name: postcode, label: PIN code, type: string }
+      - name: works
+        label: Factory address
+        type: object
+        fields:
+          - { name: lines, label: Address lines, type: string, list: true }
+      - { name: delivery, label: Delivery headline, type: string }
+      - { name: couriers, label: Couriers and COD note, type: text }
+
+  - name: sectors
+    label: Sector pages
+    type: collection
+    path: src/content/sectors
+    format: yaml-frontmatter
+    view:
+      fields: [name, order]
+      primary: name
+      sort: [order]
+    fields:
+      - { name: name, label: Sector name, type: string, required: true }
+      - { name: menuName, label: Name in the menu, type: string, required: true }
+      - { name: order, label: Order, type: number }
+      - { name: house, label: House colour, type: select, options: { values: [pumps, schools, hotels, industry, corporate] } }
+      - { name: tagline, label: Line on the homepage sector bar, type: string }
+      - { name: title, label: Page headline, type: string }
+      - { name: lede, label: Page intro, type: text }
+      - { name: seoDescription, label: Description for Google, type: text }
+      - { name: ctaLabel, label: Quote button text, type: string }
+      - { name: norms, label: Norms note (optional), type: text }
+      - name: normsLogos
+        label: Norms logos
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: logo, label: Logo, type: image }
+      - { name: kitTitle, label: Kit heading, type: string }
+      - { name: kitIntro, label: Kit intro, type: text }
+      - name: kit
+        label: Kit items
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: items, label: What it includes, type: text }
+          - { name: icon, label: Icon, type: select, options: { values: [shirt, chef-hat, hard-hat, gift, fire-extinguisher, test-tube-diagonal, fuel, notebook-pen, signpost, air-vent, gauge, droplets, shield-check, spool, swatch-book, ruler, package-check, award, users, factory, truck, sparkles, clock, badge-indian-rupee, clipboard-list, search-check, glasses, footprints, link, hand, briefcase-medical, traffic-cone, pen-line, coffee, shopping-bag] } }
+      - { name: galleryTitle, label: Product photos heading, type: string }
+      - { name: stepsTitle, label: Steps heading, type: string }
+      - name: steps
+        label: Steps
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Step, type: string }
+          - { name: text, label: Detail, type: text }
+      - { name: quoteTitle, label: Quote section heading, type: string }
+      - { name: quoteSector, label: Name on the quote list button, type: string }
+      - { name: quoteItems, label: Quote checklist items, type: string, list: true }
+
+  - name: products
+    label: Products (photos)
+    type: collection
+    path: src/content/products
+    format: yaml-frontmatter
+    view:
+      fields: [name, line, order]
+      primary: name
+      sort: [order]
+    fields:
+      - { name: name, label: Product name, type: string, required: true }
+      - { name: sector, label: Sector, type: select, options: { values: [pumps, schools, hotels, industry, corporate] } }
+      - { name: line, label: Product line, type: string }
+      - { name: image, label: Photo (square works best), type: image, required: true }
+      - { name: imageSmall, label: Small photo (optional), type: image }
+      - { name: alt, label: Photo description, type: string }
+      - { name: detail, label: Short detail (e.g. Shirt + trousers), type: string }
+      - { name: brand, label: Brand name in the product (kept untranslated), type: string }
+      - { name: order, label: Order, type: number }
+      - { name: featured, label: Show on the sector page, type: boolean }
+      - { name: stock, label: Stock photo (shown on sector pages; hidden from the Products page), type: boolean }
+      - { name: credit, label: Photo source, type: string }
+
+  - name: lines
+    label: Product lines (homepage list)
+    type: file
+    path: src/data/lines.json
+    format: json
+    list: true
+    fields:
+      - { name: id, label: ID (no spaces), type: string }
+      - { name: order, label: Order, type: number }
+      - { name: name, label: Line name, type: string }
+      - { name: house, label: House colour, type: select, options: { values: [pumps, schools, hotels, industry, corporate] } }
+      - { name: summary, label: Summary, type: text }
+      - { name: link, label: Link, type: string }
+      - { name: linkLabel, label: Link text, type: string }
+
+  - name: clients
+    label: Clients (Supplied to)
+    type: file
+    path: src/data/clients.json
+    format: json
+    list: true
+    fields:
+      - { name: id, label: ID (no spaces), type: string }
+      - { name: name, label: Name, type: string }
+      - { name: short, label: Full name under a text logo (optional), type: string }
+      - { name: logo, label: Logo (optional; leave empty to show the name), type: image }
+      - { name: order, label: Order, type: number }
+
+  - name: testimonials
+    label: Customer reviews
+    type: file
+    path: src/data/testimonials.json
+    format: json
+    list: true
+    fields:
+      - { name: id, label: ID (no spaces), type: string }
+      - { name: quote, label: Quote (their exact words), type: text }
+      - { name: name, label: Name, type: string }
+      - { name: role, label: Role and organisation, type: string }
+      - { name: year, label: Year, type: number }
+      - { name: photo, label: Photo, type: image }

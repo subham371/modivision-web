@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import Sprite from '../components/Sprite.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ListDrawer from '../components/ListDrawer.astro';
+import site from '../data/site.json';
+interface Props { title: string; description: string; current?: string; house?: string; jsonld?: boolean; ogImage?: string }
+const { title, description, current, house, jsonld = false, ogImage = '/og-image.jpg' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL(ogImage, Astro.site).href;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: site.name, alternateName: 'Modi Vision', slogan: site.tagline,
+  url: Astro.site?.href, logo: new URL('/brand/modivision-logo-compact-color.svg', Astro.site).href, image: og,
+  email: site.email, telephone: site.office.tel,
+  address: { '@type': 'PostalAddress', streetAddress: site.registeredOffice.street, addressLocality: site.registeredOffice.city, addressRegion: site.registeredOffice.region, postalCode: site.registeredOffice.postcode, addressCountry: 'IN' },
+  areaServed: 'IN',
+};
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <meta name="theme-color" content="#16213F">
+  <link rel="icon" type="image/svg+xml" href="/brand/modivision-favicon.svg">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="preload" href="/fonts/cabinet-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/satoshi.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ModiVision">
+  <meta property="og:url" content={canonical}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={og}>
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+</head>
+<body data-house={house}>
+  <a class="skip" href="#main">Skip to main content</a>
+  <Sprite />
+  <Header current={current} />
+  <main id="main"><slot /></main>
+  <Footer />
+  <ListDrawer sector={current && !['products','about','contact'].includes(current) ? current : undefined} />
+  <script src="../scripts/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "pump-uniforms",
+    "order": 1,
+    "name": "Petrol pump uniforms",
+    "house": "pumps",
+    "summary": "Shirts, trousers, caps and winter jackets in IndianOil, BPCL, HP and Jio-bp colours, with logo embroidery.",
+    "link": "/petrol-pumps/",
+    "linkLabel": "Petrol pumps"
+  },
+  {
+    "id": "pump-equipment",
+    "order": 2,
+    "name": "Petrol pump equipment",
+    "house": "pumps",
+    "summary": "Fire safety, density kits, nozzles and hoses, signage, air machines, tyre inflators, registers and consumables.",
+    "link": "/petrol-pumps/#kit",
+    "linkLabel": "The forecourt kit"
+  },
+  {
+    "id": "school",
+    "order": 3,
+    "name": "School uniforms",
+    "house": "schools",
+    "summary": "Shirts, trousers, skirts, blazers, sweaters and sportswear, sized for every class and ready before term.",
+    "link": "/schools/",
+    "linkLabel": "Schools"
+  },
+  {
+    "id": "hotel",
+    "order": 4,
+    "name": "Hotel & restaurant uniforms",
+    "house": "hotels",
+    "summary": "Chef coats and caps, service shirts, waistcoats, aprons, housekeeping uniforms, ties and table linen.",
+    "link": "/hotels/",
+    "linkLabel": "Hotels"
+  },
+  {
+    "id": "workwear",
+    "order": 5,
+    "name": "Safety workwear",
+    "house": "industry",
+    "summary": "Coveralls, hi-vis jackets and vests, reflective shirts, in your colours and sizes.",
+    "link": "/industry-safety/",
+    "linkLabel": "Industry & safety"
+  },
+  {
+    "id": "ppe",
+    "order": 6,
+    "name": "PPE, fire & site safety",
+    "house": "industry",
+    "summary": "ISI-certified safety shoes, helmets, harnesses, gloves, goggles; extinguishers (ABC, CO₂, DCP), cones and first aid.",
+    "link": "/industry-safety/#kit",
+    "linkLabel": "Industry & safety"
+  },
+  {
+    "id": "promo",
+    "order": 7,
+    "name": "Promotional items",
+    "house": "corporate",
+    "summary": "Printed T-shirts and caps, diaries, pens, mugs, bottles, bags, keyring calendars and corporate gifts.",
+    "link": "/corporate/",
+    "linkLabel": "Corporate"
+  }
+]

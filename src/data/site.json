@@ -1,0 +1,50 @@
+{
+  "name": "ModiVision",
+  "tagline": "Quality · Trust · Perfection",
+  "homeTitle": "Uniforms and supplies for every workplace.",
+  "homeLede": "Made in our own factory in Rourkela for 35+ years. One supplier for uniforms, safety products and petrol pump equipment, delivered across India.",
+  "seoTitle": "ModiVision · Uniforms, safety products and petrol pump supplies, Rourkela",
+  "seoDescription": "ModiVision, Rourkela: 35+ years making uniforms for petrol pumps, schools, hotels, factories and offices, and supplying safety products, petrol pump equipment and promotional items across India.",
+  "years": "35+",
+  "customers": "1,000+",
+  "whatsapp": "919861614847",
+  "office": {
+    "label": "Office and WhatsApp",
+    "display": "+91 98616 14847",
+    "tel": "+919861614847"
+  },
+  "people": [
+    {
+      "name": "Aman Modi",
+      "display": "+91 84448 30151",
+      "tel": "+918444830151"
+    },
+    {
+      "name": "Ritesh Modi",
+      "display": "+91 93373 53349",
+      "tel": "+919337353349"
+    }
+  ],
+  "email": "modivisionrkl@gmail.com",
+  "registeredOffice": {
+    "lines": [
+      "Shop No. 1 & 2, Annapurna Shopping Complex",
+      "Basanti Colony Road, Rourkela",
+      "Odisha 769012"
+    ],
+    "street": "Shop No. 1 & 2, Annapurna Shopping Complex, Basanti Colony Road",
+    "city": "Rourkela",
+    "region": "Odisha",
+    "postcode": "769012"
+  },
+  "works": {
+    "lines": [
+      "Backside Shivkuti Building, opposite Lal Building",
+      "Mangal Bhawan, Rourkela",
+      "Odisha 769001"
+    ]
+  },
+  "delivery": "Delivered anywhere in India.",
+  "couriers": "We ship through Shiprocket with Delhivery, Blue Dart, Ekart, XpressBees and Ecom Express. Cash on delivery on eligible orders.",
+  "formEndpoint": ""
+}

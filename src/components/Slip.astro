@@ -1,0 +1,36 @@
+---
+// The list slip: the same component in the header drawer and in the enquiry section of every page.
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+interface Props { uid: string; sector?: string; titleTag?: 'h2' | 'h3' }
+const { uid, sector, titleTag = 'h2' } = Astro.props;
+const T = titleTag;
+const sectors = (await getCollection('sectors')).sort((a, b) => a.data.order - b.data.order);
+const start = sector ?? sectors[0].id;
+---
+<form class="slip" data-slip data-whatsapp={site.whatsapp} novalidate aria-labelledby={`${uid}-title`}>
+  <T class="slip-title" id={`${uid}-title`}>My list <small data-slip-count>0 items</small></T>
+  <p class="slip-empty" data-slip-empty>Nothing yet. Add items from any page, or pick from the usual items below.</p>
+  <div data-slip-rows aria-live="polite"></div>
+
+  <div class="quick">
+    <p id={`${uid}-quick`}>Usual items for</p>
+    <div class="sectors" role="group" aria-labelledby={`${uid}-quick`}>
+      {sectors.map(s => <button type="button" data-house={s.data.house} data-quick-sector={s.id} aria-pressed={s.id === start ? 'true' : 'false'}><i aria-hidden="true"></i>{s.data.quoteSector}</button>)}
+    </div>
+    {sectors.map(s => (
+      <ul data-quick-list={s.id} hidden={s.id !== start}>
+        {s.data.quoteItems.map(t => <li><button class="add" type="button" aria-pressed="false" data-add data-item={t} data-sector={s.data.name} data-house={s.data.house}><span class="when-off">{t}</span><span class="when-on"><Icon name="check" class="ico" />{t}</span></button></li>)}
+      </ul>
+    ))}
+  </div>
+
+  <div class="fields">
+    <div><label for={`${uid}-name`}>Your name</label><input id={`${uid}-name`} name="name" autocomplete="name" maxlength="100" data-sync="name"></div>
+    <div><label for={`${uid}-phone`}>Phone</label><input id={`${uid}-phone`} name="phone" type="tel" autocomplete="tel" maxlength="20" data-sync="phone"></div>
+  </div>
+  <button class="btn btn-gold send" type="submit"><Icon name="whatsapp" class="ico wa-ico" />Send list on WhatsApp</button>
+  <p class="note">Opens WhatsApp with this list filled in. Or call <a href={`tel:${site.office.tel}`}>{site.office.display}</a>.</p>
+  <p class="status" role="status" aria-live="polite" data-slip-status></p>
+</form>

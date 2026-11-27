@@ -1,0 +1,12 @@
+---
+import Slip from './Slip.astro';
+import Icon from './Icon.astro';
+interface Props { sector?: string }
+const { sector } = Astro.props;
+---
+<dialog class="drawer" id="list-drawer" aria-label="My list">
+  <div class="slip-wrap">
+    <button class="drawer-close" type="button" data-close-list aria-label="Close my list"><Icon name="x" class="ico" /></button>
+    <Slip uid="drawer" sector={sector} />
+  </div>
+</dialog>

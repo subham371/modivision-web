@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import AddButton from '../components/AddButton.astro';
+import Enquire from '../components/Enquire.astro';
+import Steps from '../components/Steps.astro';
+import site from '../data/site.json';
+const sectors = (await getCollection('sectors')).sort((a, b) => a.data.order - b.data.order);
+const sectorOf = (house: string) => sectors.find(s => s.data.house === house)!;
+const clients = (await getCollection('clients')).sort((a, b) => a.data.order - b.data.order);
+const lines = (await getCollection('lines')).sort((a, b) => a.data.order - b.data.order);
+const reviews = await getCollection('testimonials');
+---
+<Layout title={site.seoTitle} description={site.seoDescription} jsonld>
+  <section class="hero dark check" aria-labelledby="h1">
+    <div class="wrap">
+      <div>
+        <h1 id="h1">{site.homeTitle}</h1>
+        <p class="lead">{site.homeLede}</p>
+        <div class="ctas">
+          <a class="btn btn-gold" href="#enquire">Request a quote</a>
+          <a class="btn btn-line" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" class="ico wa-ico" />Chat on WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a>
+        </div>
+      </div>
+      <nav class="weave" aria-label="Choose your sector">
+        <ul>
+          {sectors.map(s => (
+            <li data-house={s.data.house}><a href={`/${s.id}/`} data-house={s.data.house}>{s.data.name}<small>{s.data.tagline}</small></a></li>
+          ))}
+        </ul>
+        <span class="v a" aria-hidden="true"></span><span class="v b" aria-hidden="true"></span>
+        <svg class="st" viewBox="0 0 120 400" preserveAspectRatio="none" aria-hidden="true"><path d="M40 0 C 120 120, 110 300, 20 400" fill="none" stroke="#E8B21C" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 9" vector-effect="non-scaling-stroke"/></svg>
+      </nav>
+    </div>
+  </section>
+  <div class="stitch" aria-hidden="true"></div>
+
+  <section class="clients" aria-labelledby="clients-h">
+    <div class="wrap clients-head">
+      <h2 id="clients-h">Supplied to oil companies, industry, schools and government</h2>
+      <button class="pause-btn" type="button" aria-pressed="false" data-marquee-toggle><Icon name="pause" class="ico" /><span>Pause</span></button>
+    </div>
+    <div class="marquee" data-marquee>
+      <ul class="track" translate="no">
+        {[0, 1].map(copy => clients.map(c => (
+          <li aria-hidden={copy === 1 ? 'true' : undefined}>{c.data.logo ? <img src={c.data.logo} alt={copy === 1 ? '' : c.data.name} width="120" height="64" loading="lazy" decoding="async"> : <span class="wordmark">{c.data.name}{copy === 0 && c.data.short && <span class="sr-only"> ({c.data.short})</span>}</span>}</li>
+        )))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="lines-h"><div class="wrap">
+    <div class="head"><h2 id="lines-h">Seven product lines, one supplier</h2><p class="lead">We make uniforms in our own factory and supply the safety products, equipment and branded items around them. One point of contact, one invoice.</p></div>
+    <ol class="index">
+      {lines.map(l => { const s = sectorOf(l.data.house); return (
+        <li data-house={l.data.house}>
+          <h3><i aria-hidden="true"></i><a href={l.data.link}>{l.data.name}</a></h3>
+          <p>{l.data.summary}</p>
+          <div class="actions"><AddButton item={l.data.name} sector={s.data.name} house={l.data.house} /></div>
+        </li>);})}
+    </ol>
+  </div></section>
+
+  <section class="works dark" aria-labelledby="works-h">
+    <figure class="media">
+      <img src="/video/hero-sewing-poster.jpg" alt="Stitching a garment on an industrial sewing machine" width="1280" height="720" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" aria-hidden="true" poster="/video/hero-sewing-poster.jpg" data-lg="/video/hero-sewing-1280.mp4" data-sm="/video/hero-sewing-640.mp4"></video>
+      <button class="vid-toggle" type="button" aria-pressed="false" hidden><Icon name="pause" class="ico" /><span>Pause video</span></button>
+    </figure>
+    <div class="copy">
+      <h2 id="works-h">{site.years} years in the trade, {site.customers} customers, and every order is still made fresh.</h2>
+      <dl>
+        <div><dt>Fresh production, no old stock</dt><dd>Production runs continuously, so nothing has sat on a shelf.</dd></div>
+        <div><dt>Checked from fabric to finish</dt><dd>You approve a sample with your logo before production starts.</dd></div>
+        <div><dt>Fair prices for custom and bulk</dt><dd>The right mix of quality and price, from one outlet to a hundred.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <Steps title="How ordering works" steps={[
+    { title: 'Send your list', text: 'Add what you need as you browse, then send the list on WhatsApp.' },
+    { title: 'Approve a sample', text: 'Fabric swatches and a sample with your logo.' },
+    { title: 'We make it fresh', text: 'Cut, stitched and branded to the approved sample.' },
+    { title: 'Delivered to you', text: 'Packed by size, class or outlet, anywhere in India.' },
+  ]}>
+    <p class="ship"><Icon name="truck" /><span><strong>{site.delivery}</strong> {site.couriers}</span></p>
+  </Steps>
+
+  {reviews.length > 0 && (
+    <section class="sec reviews" aria-labelledby="rev-h"><div class="wrap">
+      <div class="rail-head">
+        <h2 id="rev-h">What customers tell us</h2>
+        <div class="rail-nav" hidden>
+          <button type="button" data-rail="-1" aria-label="Previous reviews" aria-controls="rev-rail"><Icon name="chevron-l" class="ico" /></button>
+          <button type="button" data-rail="1" aria-label="Next reviews" aria-controls="rev-rail"><Icon name="chevron-r" class="ico" /></button>
+        </div>
+      </div>
+      <ul class="rail one" id="rev-rail" role="list" tabindex="0" aria-label="Customer reviews" aria-roledescription="carousel">
+        {reviews.map(r => (
+          <li><figure><blockquote>“{r.data.quote}”</blockquote>
+            <figcaption>{r.data.photo && <img src={r.data.photo} alt="" width="44" height="44" loading="lazy">}<span><b>{r.data.name}</b>{[r.data.role, r.data.year].filter(Boolean).join(', ')}</span></figcaption></figure></li>
+        ))}
+      </ul>
+      <div class="rail-dots" role="group" aria-label="Choose a review" hidden></div>
+    </div></section>
+  )}
+
+  <Enquire title="Tell us what you need. We’ll quote for all of it." />
+</Layout>

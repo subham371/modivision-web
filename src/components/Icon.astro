@@ -1,0 +1,7 @@
+---
+interface Props { name: string; class?: string; draw?: boolean }
+const { name, class: cls = 'licon', draw = false } = Astro.props;
+const id = ['arrow', 'mail', 'pause', 'play', 'x', 'check', 'chevron', 'chevron-l', 'chevron-r'].includes(name) ? `i-${name}` : name === 'whatsapp' ? 'si-whatsapp' : `li-${name}`;
+const fill = name === 'whatsapp' ? 'fill:currentColor;stroke:none' : undefined;
+---
+<svg class:list={[cls, draw && 'draw']} style={fill} aria-hidden="true"><use href={`#${id}`} /></svg>

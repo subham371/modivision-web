@@ -1,0 +1,12 @@
+[
+  { "id": "indianoil", "name": "IndianOil", "logo": "/images/clients/indianoil.jpg", "order": 1 },
+  { "id": "bpcl", "name": "Bharat Petroleum", "logo": "/images/clients/bpcl.jpg", "order": 2 },
+  { "id": "hpcl", "name": "Hindustan Petroleum", "logo": "/images/clients/hpcl.jpg", "order": 3 },
+  { "id": "lt", "name": "L&T", "short": "Larsen & Toubro", "order": 4 },
+  { "id": "shyam", "name": "SHYAM", "short": "Shyam Metallics", "order": 5 },
+  { "id": "reliance", "name": "Reliance", "logo": "/images/clients/reliance.jpg", "order": 6 },
+  { "id": "shahi", "name": "Shahi Exports", "logo": "/images/clients/shahi.jpg", "order": 7 },
+  { "id": "dps", "name": "Delhi Public School", "logo": "/images/clients/delhi-public-school.jpg", "order": 8 },
+  { "id": "forest", "name": "Odisha Forest Department", "logo": "/images/clients/forest-dept-athmallik.jpg", "order": 9 },
+  { "id": "rmc", "name": "Rourkela Municipal Corporation", "logo": "/images/clients/rourkela-municipal-corp.jpg", "order": 10 }
+]

@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import AddButton from '../components/AddButton.astro';
+import Enquire from '../components/Enquire.astro';
+const sectors = (await getCollection('sectors')).sort((a, b) => a.data.order - b.data.order);
+const products = (await getCollection('products', p => !p.data.stock)).sort((a, b) => a.data.order - b.data.order);
+const count = (h: string) => products.filter(p => p.data.sector === h).length;
+const nameOf = (h: string) => sectors.find(s => s.data.house === h)!.data.name;
+const withPhotos = sectors.filter(s => count(s.data.house) > 0);
+const without = sectors.filter(s => count(s.data.house) === 0);
+---
+<Layout title="Products · ModiVision" description="Uniforms, workwear and PPE made and supplied by ModiVision: petrol pump uniforms, safety workwear, helmets, harnesses and more. Add any item to your list for a quote." current="products">
+  <section class="page-head"><div class="wrap">
+    <h1>Products we’ve made</h1>
+    <p class="lead">A selection of real orders. Every item can be made in your colours with your logo. Add anything to your list, including things you don’t see here.</p>
+  </div></section>
+  <section class="sec" style="padding-top:0" aria-label="Products"><div class="wrap">
+    <div class="filters" role="group" aria-label="Filter products">
+      <button type="button" data-filter="all" aria-pressed="true">All <span class="n">{products.length}</span></button>
+      {withPhotos.map(s => <button type="button" data-filter={s.data.house} aria-pressed="false" data-house={s.data.house}><i aria-hidden="true"></i>{s.data.name} <span class="n">{count(s.data.house)}</span></button>)}
+    </div>
+    <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
+    <div class="photos">
+      {products.map(p => <figure data-sector={p.data.sector}><div class="ph"><img src={p.data.imageSmall ?? p.data.image} alt={p.data.alt ?? p.data.name} width="400" height="400" loading="lazy" decoding="async"></div><figcaption><b translate={p.data.brand ? 'no' : undefined}>{p.data.name}</b><small>{p.data.line}{p.data.detail && `, ${p.data.detail.toLowerCase()}`}</small><AddButton item={p.data.name} sector={nameOf(p.data.sector)} house={p.data.sector} label="Add" /></figcaption></figure>)}
+    </div>
+    {without.length > 0 && <p class="note-line">Photos of our {without.map(s => s.data.name.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1')} ranges are coming. See each range on its page: {without.map((s, i) => <>{i > 0 && ', '}<a href={`/${s.id}/`}>{s.data.name}</a></>)}.</p>}
+  </div></section>
+  <Enquire title="Ask for a quote on any item" />
+</Layout>

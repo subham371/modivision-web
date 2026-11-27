@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import AddButton from '../components/AddButton.astro';
+import Enquire from '../components/Enquire.astro';
+import Steps from '../components/Steps.astro';
+import site from '../data/site.json';
+
+export async function getStaticPaths() {
+  const sectors = await getCollection('sectors');
+  return sectors.map(s => ({ params: { sector: s.id }, props: { entry: s } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const products = (await getCollection('products', p => p.data.sector === d.house && p.data.featured)).sort((a, b) => a.data.order - b.data.order);
+const allStock = products.length > 0 && products.every(p => p.data.stock);
+const galleryTitle = allStock ? 'What the range looks like' : (d.galleryTitle ?? 'Products we’ve made');
+---
+<Layout title={`${d.name} · ModiVision`} description={d.seoDescription} current={entry.id} house={d.house}>
+  <section class="sector-hero dark check" aria-labelledby="h1"><div class="wrap">
+    <div>
+      <p class="crumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span class="house-tag"><i aria-hidden="true"></i>{d.name}</span></p>
+      <h1 id="h1">{d.title}</h1>
+      <p class="lead">{d.lede}</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#enquire">{d.ctaLabel}</a>
+        <a class="btn btn-line" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" class="ico wa-ico" />Chat on WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a>
+      </div>
+    </div>
+    <div class="slip starter">
+      <h2 class="slip-title">Start your list</h2>
+      <ul>{d.kit.slice(0, 6).map(k => <li><Icon name={k.icon} /><span>{k.name}</span><AddButton item={k.name} sector={d.name} house={d.house} label="Add" /></li>)}</ul>
+    </div>
+  </div></section>
+  <div class="stitch" aria-hidden="true"></div>
+
+  {d.norms && (
+    <section class="norms" aria-label="Oil company norms"><div class="wrap">
+      <p><b>Supplied to oil company norms.</b> {d.norms}</p>
+      <ul translate="no">{d.normsLogos.map(n => <li>{n.logo ? <img src={n.logo} alt={n.name} width="84" height="48" loading="lazy"> : <span class="wordmark">{n.name}</span>}</li>)}</ul>
+    </div></section>
+  )}
+
+  <section class="sec" id="kit" aria-labelledby="kit-h"><div class="wrap">
+    <div class="head"><h2 id="kit-h">{d.kitTitle}</h2><p class="lead">{d.kitIntro}</p></div>
+    <ul class="index kit">
+      {d.kit.map(k => <li><Icon name={k.icon} /><h3>{k.name}</h3><p>{k.items}</p><div class="actions"><AddButton item={k.name} sector={d.name} house={d.house} /></div></li>)}
+    </ul>
+  </div></section>
+
+  {products.length > 0 && (
+    <section class="sec band" aria-labelledby="gal-h"><div class="wrap">
+      <div class="head"><h2 id="gal-h">{galleryTitle}</h2>{!allStock && <p><a class="textlink" href={`/products/?filter=${d.house}`}>See every product in this range</a></p>}</div>
+      <div class="photos">
+        {products.slice(0, 4).map(p => <figure><div class:list={["ph", p.data.stock && "fill"]}><img src={p.data.imageSmall ?? p.data.image} alt={p.data.alt ?? p.data.name} width="400" height="400" loading="lazy" decoding="async"></div><figcaption><b translate={p.data.brand ? 'no' : undefined}>{p.data.name}</b>{p.data.detail && <small>{p.data.detail}</small>}<AddButton item={p.data.name} sector={d.name} house={d.house} label="Add" /></figcaption></figure>)}
+      </div>
+    </div></section>
+  )}
+
+  {d.steps.length > 0 && <Steps title={d.stepsTitle ?? 'How ordering works'} steps={d.steps} band={products.length === 0} />}
+
+  <Enquire title={d.quoteTitle} sector={entry.id} lede="Add what you need, set rough quantities and send the list. We reply with prices, samples and a delivery date." />
+</Layout>

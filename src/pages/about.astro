@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Enquire from '../components/Enquire.astro';
+import site from '../data/site.json';
+---
+<Layout title="About ModiVision · Rourkela, Odisha" description="ModiVision is a manufacturer, supplier and trader of uniforms, safety products and petrol pump supplies, based in Rourkela, Odisha, with 35+ years in the trade." current="about">
+  <section class="page-head"><div class="wrap">
+    <h1>From our Rourkela factory to workplaces across India</h1>
+    <div class="prose">
+      <p>ModiVision is a manufacturer, supplier and trader based in Rourkela, Odisha. For more than 35 years we have made uniforms in our own factory for petrol pumps, schools, hotels, factories and offices, and supplied the safety products and petrol pump equipment around them.</p>
+      <p>Production runs continuously, so every order is made fresh rather than taken from old stock. Fabric, stitching and finish are checked at every step, and you approve a sample with your logo before production starts.</p>
+      <p>We deliver anywhere in India through Shiprocket and its courier partners, with cash on delivery on eligible orders.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Years in the trade</dt><dd>{site.years}</dd></div>
+      <div><dt>Customers served</dt><dd>{site.customers}</dd></div>
+      <div><dt>Delivery</dt><dd>Pan&#8209;India</dd></div>
+    </dl>
+  </div></section>
+  <section class="works dark" aria-labelledby="works-h">
+    <figure class="media"><img src="/video/hero-sewing-poster.jpg" alt="Stitching a garment on an industrial sewing machine" width="1280" height="720" loading="lazy" decoding="async"></figure>
+    <div class="copy">
+      <h2 id="works-h">Manufacturer, supplier and trader, with one point of contact.</h2>
+      <dl>
+        <div><dt>Our factory</dt><dd>{site.works.lines.join(', ')}</dd></div>
+        <div><dt>Registered office</dt><dd>{site.registeredOffice.lines.join(', ')}</dd></div>
+      </dl>
+    </div>
+  </section>
+  <Enquire title="Work with us" addresses={false} />
+</Layout>

@@ -1,0 +1,9 @@
+---
+// "Add to my list" toggle. State lives in the list store (src/scripts/site.js); aria-pressed reflects it.
+import Icon from './Icon.astro';
+interface Props { item: string; sector: string; house: string; label?: string }
+const { item, sector, house, label = 'Add to list' } = Astro.props;
+---
+<button class="add" type="button" aria-pressed="false" data-add data-item={item} data-sector={sector} data-house={house}>
+  <span class="when-off">{label}</span><span class="when-on">Added</span><span class="sr-only">: {item}</span>
+</button>

@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import site from '../data/site.json';
+const sectors = (await getCollection('sectors')).sort((a, b) => a.data.order - b.data.order);
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="grid">
+      <div><img src="/brand/modivision-logo-horizontal-reversed.svg" alt="ModiVision: Quality, Trust, Perfection" width="236" height="56" translate="no"><p>Uniforms, safety products and petrol pump supplies, made and supplied from Rourkela to all of India.</p></div>
+      <div><h3>Products</h3><ul>{sectors.map(s => <li><a href={`/${s.id}/`}>{s.data.name}</a></li>)}</ul></div>
+      <div><h3>Company</h3><ul><li><a href="/products/">All products</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+      <div><h3>Contact</h3><ul>
+        <li><a href={`tel:${site.office.tel}`}>{site.office.display}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href="/contact/">{site.registeredOffice.lines[1]}</a></li>
+      </ul></div>
+    </div>
+    <p class="legal">© {new Date().getFullYear()} <span translate="no">ModiVision</span>, Rourkela. Quality, trust and perfection.</p>
+  </div>
+</footer>
